@@ -1,8 +1,13 @@
 # Add pyenv itself to the path
 export PATH="$HOME/.pyenv/bin:$PATH"
 
-# Local `~/bin`
+# Add `~/bin` to the `$PATH`
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH";
 
-# depot_tools, for Chromium development
-$ export PATH=/path/to/depot_tools:$PATH
+# Add Chromium depot_tools to the beginning of `$PATH`
+if [ -d "$HOME/depot_tools" ]; then
+	case ":$PATH:" in
+		*":$HOME/depot_tools:"*) ;;
+		*) export PATH="$HOME/depot_tools:$PATH" ;;
+	esac
+fi

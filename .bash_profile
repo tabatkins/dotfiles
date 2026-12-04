@@ -2,13 +2,16 @@
 # * ~/.path can be used to extend `$PATH`.
 # * ~/.extra can be used for other settings you don’t want to commit.
 
+# Load PATH for all login shells (including non-interactive ones)
+[ -r ~/.path ] && [ -f ~/.path ] && source ~/.path
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
       *) return;;
 esac
 
-for file in ~/.{path,bash_prompt,exports,aliases,functions,extra}; do
+for file in ~/.{bash_prompt,exports,aliases,functions,extra,extras-google}; do
 	[ -r "$file" ] && [ -f "$file" ] && source "$file";
 done;
 unset file;
@@ -53,6 +56,11 @@ fi;
 
 # Add Cargo to the path
 . "$HOME/.cargo/env"
+
+# Load nvm if installed
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Active fzf for fuzzy searching
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
