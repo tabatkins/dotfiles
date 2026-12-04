@@ -5,5 +5,4 @@ syntax: glob
 *.pyc
 
 # Thumbnail cache files
-._*
 Thumbs.db

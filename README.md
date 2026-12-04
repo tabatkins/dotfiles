@@ -33,7 +33,7 @@ set -- -f; source bootstrap.sh
 To install these dotfiles without Git:
 
 ```bash
-cd; curl -#L https://github.com/tabatkins/dotfiles/tarball/master | tar -xzv --strip-components 1 --exclude={README.md,bootstrap.sh,.osx,LICENSE-MIT.txt}
+cd; curl -#L https://github.com/tabatkins/dotfiles/tarball/master | tar -xzv --strip-components 1 --exclude={README.md,bootstrap.sh,LICENSE-MIT.txt}
 ```
 
 To update later on, just run that command again.
@@ -88,7 +88,7 @@ pyenv local 3.9.20
 
 ### Set up `ssh-agent`
 
-On Linux (systemd), enable OpenSSH's user socket unit (on macOS, `launchd` manages `ssh-agent` automatically):
+On Linux (systemd), enable OpenSSH's user socket unit:
 
 ```bash
 systemctl --user enable --now ssh-agent.socket
