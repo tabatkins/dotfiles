@@ -85,3 +85,13 @@ pyenv local 3.9.20
 * [`fzf`](https://github.com/junegunn/fzf#installation)
 * `delta`: `cargo install git-delta --locked`
 * `ripgrep`: `cargo install ripgrep --locked`
+
+### Set up `ssh-agent`
+
+On Linux (systemd), enable OpenSSH's user socket unit (on macOS, `launchd` manages `ssh-agent` automatically):
+
+```bash
+systemctl --user enable --now ssh-agent.socket
+```
+
+And add `AddKeysToAgent yes` to the relevant hosts in `~/.ssh/config` (alongside `IdentityFile ~/.ssh/sshkey`) so keys are loaded lazily on first use.

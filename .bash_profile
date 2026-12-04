@@ -59,4 +59,7 @@ fi;
 
 eval "$(zoxide init --cmd cd bash)"
 
-source ~/bin/sshagent.sh
+# Fall back to systemd's user ssh-agent socket if no agent is already set
+if [ -z "${SSH_AUTH_SOCK+x}" ] && [ -n "$XDG_RUNTIME_DIR" ] && [ -S "${XDG_RUNTIME_DIR}/openssh_agent" ]; then
+	export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR}/openssh_agent"
+fi
