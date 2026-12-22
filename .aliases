@@ -56,3 +56,6 @@ alias path='echo -e ${PATH//:/\\n}'
 
 # Set up some common defaults for ripgrep
 alias rg="rg --smart-case --engine=auto --context=2"
+
+# Make it easy to run local bikeshed in other folders
+alias bs-dev="$HOME/bikeshed/.venv/bin/bikeshed"
