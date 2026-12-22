@@ -113,11 +113,11 @@ PS1+="\[${lineColor}\]╭╴\[${reset}\]";
 PS1+="\[${userStyle}\]\u:\h\[${reset}\]"; # username
 PS1+=" at ";
 PS1+="\[${timeStyle}\]\D{%a %Y-%m-%d} \t\[${reset}\]"; # host
-PS1+="\$(__venv_prompt  \" in venv \[${bold}\]\[${yellow}\]%s\[$clear\]\")"
+PS1+="\$(__venv_prompt  \" in venv \[${bold}\]\[${yellow}\]%s\[${reset}\]\")"
 PS1+="\n";
 PS1+="\[${lineColor}\]│ \[${reset}\]";
 PS1+="\[${blue}\]\w\[${reset}\]"; # working directory full path
-PS1+="\$(__git2_prompt  \" on %s\[$clear\]\")"
+PS1+="\$(__git2_prompt  \" on %s\[${reset}\]\")"
 PS1+="\n";
 PS1+="\[${lineColor}\]╰╴\[${reset}\]";
 export PS1;
