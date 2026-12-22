@@ -183,3 +183,17 @@ function tre() {
 # Invoke ripgrep with delta for prettiness
 function rip() { rg --json $@ | delta; }
 alias ripmulti="rip --multiline --multiline-dotall"
+
+# When run in a repo with a .venv, locates and runs the activate script.
+activate() {
+    local dir="$PWD"
+    while [ "$dir" != "/" ]; do
+        if [ -f "$dir/.venv/bin/activate" ]; then
+            source "$dir/.venv/bin/activate"
+            return 0
+        fi
+        dir="$(dirname "$dir")"
+    done
+    echo "No .venv found in $PWD or any parent directory" >&2
+    return 1
+}
