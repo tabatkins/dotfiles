@@ -22,6 +22,45 @@ if [ -f ~/.git-prompt.sh ]; then
 	source ~/.git-prompt.sh
 fi
 
+# Outputs the active Python venv name formatted with a printf string
+# (default: " (%s)"), or nothing if no venv is active.
+__venv_prompt ()
+{
+	local exit=$?
+	if [ -z "${VIRTUAL_ENV-}" ]; then
+		return $exit
+	fi
+
+	local printf_format="${1:- (%s)}"
+	local venv_path="${VIRTUAL_ENV%/}"
+	local venv="${VIRTUAL_ENV_PROMPT-}"
+
+	# Older venv activate scripts wrap VIRTUAL_ENV_PROMPT in parentheses
+	if [[ "$venv" == "("*") " ]]; then
+		venv="${venv#(}"
+		venv="${venv%) }"
+	elif [[ "$venv" == "("*")" ]]; then
+		venv="${venv#(}"
+		venv="${venv%)}"
+	fi
+
+	if [ -z "$venv" ]; then
+		venv="${venv_path##*/}"
+	fi
+
+	# For generic ".venv"/"venv" directories, show the parent directory name instead
+	if [[ "$venv" == ".venv" || "$venv" == "venv" ]] && [[ "$venv_path" == */* ]]; then
+		local parent="${venv_path%/*}"
+		parent="${parent##*/}"
+		if [ -n "$parent" ]; then
+			venv="$parent"
+		fi
+	fi
+
+	printf -- "$printf_format" "$venv"
+	return $exit
+}
+
 if tput setaf 1 &> /dev/null; then
 	tput sgr0; # reset colors
 	bold=$(tput bold);
@@ -74,6 +113,7 @@ PS1+="\[${lineColor}\]╭╴\[${reset}\]";
 PS1+="\[${userStyle}\]\u:\h\[${reset}\]"; # username
 PS1+=" at ";
 PS1+="\[${timeStyle}\]\D{%a %Y-%m-%d} \t\[${reset}\]"; # host
+PS1+="\$(__venv_prompt  \" in venv \[${bold}\]\[${yellow}\]%s\[$clear\]\")"
 PS1+="\n";
 PS1+="\[${lineColor}\]│ \[${reset}\]";
 PS1+="\[${blue}\]\w\[${reset}\]"; # working directory full path

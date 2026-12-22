@@ -31,3 +31,6 @@ export MANPAGER='less -X';
 
 # Tell `gpg` which TTY to use for pinentry.
 export GPG_TTY=$(tty);
+
+# Turn off the automatic venv prompt injection, since I inject it myself.
+export VIRTUAL_ENV_DISABLE_PROMPT=1
